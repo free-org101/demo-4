@@ -21,6 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: *node_defaults
+        with: 
+          <<: *node_defaults
       - run: npm ci && npm run lint
         working-directory: web
