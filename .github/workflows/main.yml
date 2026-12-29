@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: 
+        with: &node_defaults
           node-version: "22"
           cache: "npm"
           cache-dependency-path: "package-lock.json"
@@ -21,9 +21,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: 
-          node-version: "22"
-          cache: "npm"
-          cache-dependency-path: "package-lock.json"
+        with: *node_defaults
       - run: npm ci && npm run lint
         working-directory: web
