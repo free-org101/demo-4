@@ -12,7 +12,7 @@ jobs:
         with:
           node-version: "22"
           cache: "npm"
-          cache-dependency-path: "api/package-lock.json"
+          cache-dependency-path: "package-lock.json"
       - run: npm ci && npm run lint
         working-directory: api
 
@@ -24,6 +24,6 @@ jobs:
         with:
           node-version: "22"
           cache: "npm"
-          cache-dependency-path: "web/package-lock.json"
+          cache-dependency-path: "package-lock.json"
       - run: npm ci && npm run lint
         working-directory: web
