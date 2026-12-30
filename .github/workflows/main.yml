@@ -8,19 +8,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: &node_defaults
-          node-version: "22"
-          cache: "npm"
-          cache-dependency-path: "package-lock.json"
-      - run: npm ci && npm run lint
-        working-directory: api
+      - uses: ./.github/actions/lint-workspace
+        with:
+          workspace: api
 
   lint-web:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: *node_defaults
-      - run: npm ci && npm run lint
-        working-directory: web
+      - uses: ./.github/actions/lint-workspace
+        with:
+          workspace: web  
