@@ -1,0 +1,27 @@
+name: "Lint Workspace"
+description: "Checks out code, sets up Node.js 22 with npm cache, and lints a target workspace."
+
+inputs:
+  workspace:
+    description: "The npm workspace to lint"
+    required: true
+  node-version:
+    description: "Node.js version to install"
+    required: false
+    default: "22"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node-version }}
+        cache: "npm"
+
+    - name: Install dependencies and lint
+      shell: bash
+      env:
+        CI: "true"
+        NODE_ENV: "test"
+      run: npm ci && npm run lint --workspace=${{ inputs.workspace }}
